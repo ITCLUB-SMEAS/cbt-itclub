@@ -1,0 +1,68 @@
+<template>
+    <Head>
+        <title>Konfirmasi Password - Aplikasi Ujian Online</title>
+    </Head>
+
+    <div class="bg-white shadow border-0 rounded border-light p-4 p-lg-5 w-100 fmxw-500">
+        <div class="text-center text-md-center mb-4 mt-md-0">
+            <h3>Konfirmasi Password</h3>
+        </div>
+
+        <form @submit.prevent="submit" class="mt-4">
+            <div class="form-group mb-4">
+                <label for="password">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa fa-lock"></i>
+                    </span>
+                    <input id="password" type="password" placeholder="Password" class="form-control" v-model="form.password">
+                </div>
+                <div v-if="errors.password" class="alert alert-danger mt-2">
+                    {{ errors.password }}
+                </div>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-gray-800">KONFIRMASI</button>
+            </div>
+        </form>
+    </div>
+</template>
+
+<script>
+    import LayoutAuth from '../../Layouts/Auth.vue';
+
+    import {
+        Head,
+        router
+    } from '@inertiajs/vue3';
+
+    import { reactive } from 'vue';
+
+    export default {
+        layout: LayoutAuth,
+
+        components: {
+            Head,
+        },
+
+        props: {
+            errors: Object,
+        },
+
+        setup() {
+            const form = reactive({
+                password: '',
+            });
+
+            const submit = () => {
+                router.post('/user/confirm-password', form);
+            };
+
+            return {
+                form,
+                submit,
+            };
+        },
+    }
+</script>
